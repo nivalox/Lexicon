@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lexicon — play checkers against the engine</title>
+<meta name="description" content="Play checkers against the Lexicon engine in your browser. Adjustable strength, an Elo-style rating that follows you across games, and American, Brazilian, Russian, Pool and International rules.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-name">Lexicon</span>
+      <span class="brand-sub">checkers engine</span>
+    </div>
+    <div class="rating-pill" id="ratingPill" title="Your rating, updated Elo-style after every finished game">
+      <span id="ratingValue">1200</span>
+      <span class="rating-games" id="ratingGames">0 games</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="board-area">
+      <div class="status" id="status">Loading engine…</div>
+      <div class="board-wrap">
+        <div class="board" id="board" role="grid" aria-label="Checkers board"></div>
+      </div>
+      <div class="board-footer">
+        <span id="moveCount">—</span>
+        <button id="undoBtn" class="ghost" title="Take back your last move and the engine's reply">Undo</button>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <div class="field">
+        <label for="variantSelect">Variant</label>
+        <select id="variantSelect">
+          <option value="american" selected>American (English draughts)</option>
+          <option value="brazilian">Brazilian</option>
+          <option value="russian">Russian</option>
+          <option value="pool">Pool (Spanish)</option>
+          <option value="international">International (10×10)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="sideSelect">Play as</label>
+        <select id="sideSelect">
+          <option value="black">Black (moves first in American rules)</option>
+          <option value="white">White</option>
+          <option value="random" selected>Random</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="strengthSlider">Lexicon's strength — <span id="strengthName">Advanced</span> (<span id="strengthLevel">5</span>/9)</label>
+        <input type="range" id="strengthSlider" min="1" max="9" step="1" value="5">
+        <div class="strength-hint" id="strengthHint">~1500 (an estimate — see note below)</div>
+      </div>
+
+      <button id="newGameBtn" class="primary">New game</button>
+
+      <div class="field">
+        <label><input type="checkbox" id="bookCheck" checked> Use opening book</label>
+        <label><input type="checkbox" id="explainCheck"> Show why Lexicon chose its move</label>
+      </div>
+
+      <div class="explain" id="explain" hidden></div>
+
+      <details class="log">
+        <summary>Move list</summary>
+        <ol id="moveLog"></ol>
+      </details>
+
+      <details class="about">
+        <summary>About strength &amp; rating</summary>
+        <p>The strength slider sets Lexicon's <code>StrengthLevel</code> (1–9): lower levels search
+        less deeply and add some randomness so they lose on purpose sometimes, level 9 plays its
+        strongest. The numbers next to the slider are <strong>rough estimated ratings</strong> for
+        each level, not a certified Elo — Lexicon has not been rated against a pool of rated
+        opponents. Your own rating below starts at 1200 and moves Elo-style after each finished
+        game, using the slider's level as your opponent's rating for that game. It's stored only in
+        this browser (<code>localStorage</code>) — nothing is sent anywhere.</p>
+      </details>
+    </aside>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

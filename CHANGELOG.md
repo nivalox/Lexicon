@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+- Opening book: `books/american.json` is seeded with ~30 named lines from published checkers opening theory (Old Faithful, The
+  Cross, Single Corner, Bristol, Glasgow, Defiance, Ayrshire Lassie, and more — see `scripts/populate-opening-book.mjs` for sources
+  and `tests/knowledge/book-theory.test.js`). Every line is replayed through a real `Position` at generation time, so an illegal or
+  mistyped move fails the script rather than silently corrupting the book.
+- New `src/rating/`: a storage-agnostic, dependency-free Elo-style rating tracker (`PlayerRatingTracker`, `updateRating`,
+  `expectedScore`, `kFactor`) for a human player's rating across games against Lexicon, plus `strength-anchors.js` giving each
+  StrengthLevel preset a documented *estimated* opponent rating to update against.
+- New `web/`: a static, no-build playable board (click-to-move, strength slider, opening-book toggle, Undo, explanations, a
+  persisted rating) that runs the engine in a Web Worker. Deployable to Vercel as-is (root `vercel.json` added).
+- `src/adapters/browser/worker.js`'s `configure` message now accepts `bookJSON` (a plain `OpeningBook#toJSON()` object) and
+  reconstructs it worker-side, since a class instance can't survive `postMessage`'s structured clone.
+
 ## 0.2.0
 - `mandatoryCapture` (alias `forceJumps`) is now fully supported when `false`, in move generation and in search/quiescence.
 - New `stopMultiJumpEarly`: a multi-jump may end after any capture (requires optional captures).

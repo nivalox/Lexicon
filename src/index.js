@@ -15,3 +15,6 @@ export { UciProtocol, createJSONHandler } from './protocol/protocol.js';
 export { DEFAULT_CONFIG } from './config/defaults.js';
 export { validateConfig, deepMerge } from './utils/validation.js';
 export { ENGINE_NAME, VERSION, BLACK, WHITE } from './utils/constants.js';
+export { expectedScore, kFactor, updateRating, scoreFor } from './rating/elo.js';
+export { PlayerRatingTracker } from './rating/player-rating.js';
+export { STRENGTH_LEVEL_RATING_ANCHORS, ratingForStrengthLevel } from './rating/strength-anchors.js';

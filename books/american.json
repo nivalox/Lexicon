@@ -1,6 +1,658 @@
 {
   "format": "lexicon-book-1",
   "variant": "american",
-  "source": "empty",
-  "entries": []
+  "source": "theory (named American checkers openings: Ketchum's Handy Manual, Pask's Checkers for the Novice / Logical Checkers series, and the albionalumni.org ballot catalog)",
+  "entries": [
+    {
+      "position": "B:W17,19,21,24,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,8,10,12,14,15",
+      "moves": [
+        {
+          "move": "7-11",
+          "weight": 50,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Whilter"
+        }
+      ]
+    },
+    {
+      "position": "B:W17,19,21,24,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,9,10,11,12,15",
+      "moves": [
+        {
+          "move": "11-16",
+          "weight": 60,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Glasgow"
+        },
+        {
+          "move": "9-14",
+          "weight": 50,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Souter"
+        },
+        {
+          "move": "3-8",
+          "weight": 45,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Alma"
+        },
+        {
+          "move": "15-18",
+          "weight": 45,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Centre"
+        },
+        {
+          "move": "9-13",
+          "weight": 55,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Mixed"
+        }
+      ]
+    },
+    {
+      "position": "B:W17,21,23,24,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,8,10,11,12,14",
+      "moves": [
+        {
+          "move": "11-15",
+          "weight": 70,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Pioneer"
+        }
+      ]
+    },
+    {
+      "position": "B:W17,22,23,24,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,8,9,10,12,15",
+      "moves": [
+        {
+          "move": "9-13",
+          "weight": 55,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Black Doctor: 9-13 reply"
+        }
+      ]
+    },
+    {
+      "position": "B:W17,22,23,24,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,8,9,11,12,15",
+      "moves": [
+        {
+          "move": "11-16",
+          "weight": 50,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Old 22: 21-17 line"
+        }
+      ]
+    },
+    {
+      "position": "B:W18,21,22,24,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,8,10,11,12,13",
+      "moves": [
+        {
+          "move": "11-16",
+          "weight": 45,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Wilderness 2"
+        }
+      ]
+    },
+    {
+      "position": "B:W18,21,23,24,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,8,10,11,12,13",
+      "moves": [
+        {
+          "move": "11-16",
+          "weight": 50,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Wilderness 1"
+        },
+        {
+          "move": "10-14",
+          "weight": 45,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Inferno"
+        },
+        {
+          "move": "6-9",
+          "weight": 55,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Kelso main line"
+        }
+      ]
+    },
+    {
+      "position": "B:W18,21,23,24,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,8,9,10,12,15",
+      "moves": [
+        {
+          "move": "15x22",
+          "weight": 100,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Single Corner"
+        }
+      ]
+    },
+    {
+      "position": "B:W18,21,23,24,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,8,9,11,12,14",
+      "moves": [
+        {
+          "move": "6-10",
+          "weight": 55,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Edinburgh main line"
+        }
+      ]
+    },
+    {
+      "position": "B:W19,21,22,23,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,8,9,10,12,15",
+      "moves": [
+        {
+          "move": "15x24",
+          "weight": 70,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Virginia: 27-20 line"
+        }
+      ]
+    },
+    {
+      "position": "B:W19,21,22,23,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,8,9,10,12,16",
+      "moves": [
+        {
+          "move": "8-11",
+          "weight": 65,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Bristol"
+        }
+      ]
+    },
+    {
+      "position": "B:W19,21,22,23,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,8,9,11,12,14",
+      "moves": [
+        {
+          "move": "6-10",
+          "weight": 50,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Edinburgh: 24-19 line"
+        }
+      ]
+    },
+    {
+      "position": "B:W19,21,22,24,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,8,10,11,12,14",
+      "moves": [
+        {
+          "move": "11-15",
+          "weight": 70,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Whilter"
+        }
+      ]
+    },
+    {
+      "position": "B:W19,21,22,24,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,8,9,10,12,15",
+      "moves": [
+        {
+          "move": "9-14",
+          "weight": 70,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Defiance"
+        },
+        {
+          "move": "9-13",
+          "weight": 55,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Will o' the Wisp"
+        },
+        {
+          "move": "8-11",
+          "weight": 70,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Glasgow"
+        }
+      ]
+    },
+    {
+      "position": "B:W20,21,22,23,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,8,10,11,12,14",
+      "moves": [
+        {
+          "move": "5-9",
+          "weight": 70,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Ayrshire Lassie"
+        }
+      ]
+    },
+    {
+      "position": "B:W20,21,22,23,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,8,9,10,12,15",
+      "moves": [
+        {
+          "move": "15-18",
+          "weight": 70,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Laird and Lady: 22-15 line"
+        }
+      ]
+    },
+    {
+      "position": "B:W21,22,23,24,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,8,9,10,11,12",
+      "moves": [
+        {
+          "move": "11-15",
+          "weight": 100,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "First move: Single Corner side"
+        },
+        {
+          "move": "11-16",
+          "weight": 70,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "First move: Bristol"
+        },
+        {
+          "move": "12-16",
+          "weight": 70,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "First move: Double Corner"
+        },
+        {
+          "move": "10-15",
+          "weight": 70,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "First move: Old 22"
+        },
+        {
+          "move": "10-14",
+          "weight": 70,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "First move: Edinburgh"
+        },
+        {
+          "move": "9-14",
+          "weight": 70,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "First move: Switcher"
+        },
+        {
+          "move": "9-13",
+          "weight": 70,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "First move: Kelso"
+        }
+      ]
+    },
+    {
+      "position": "W:W17,21,23,24,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,8,10,12,14,15",
+      "moves": [
+        {
+          "move": "25-22",
+          "weight": 55,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Pioneer"
+        }
+      ]
+    },
+    {
+      "position": "W:W19,21,22,24,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,8,10,12,14,15",
+      "moves": [
+        {
+          "move": "27-23",
+          "weight": 65,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Defiance"
+        },
+        {
+          "move": "22-17",
+          "weight": 70,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Whilter"
+        }
+      ]
+    },
+    {
+      "position": "W:W19,21,22,24,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,9,10,11,12,15",
+      "moves": [
+        {
+          "move": "22-17",
+          "weight": 70,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Glasgow"
+        }
+      ]
+    },
+    {
+      "position": "W:W20,21,22,23,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,8,9,10,12,18",
+      "moves": [
+        {
+          "move": "22x15",
+          "weight": 50,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Laird and Lady: 22-15 line"
+        },
+        {
+          "move": "23x14",
+          "weight": 50,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Laird and Lady: 23-14 line"
+        }
+      ]
+    },
+    {
+      "position": "W:W20,21,22,23,25,26,27,28,29,30,31,32:B1,2,3,4,6,7,8,9,10,11,12,14",
+      "moves": [
+        {
+          "move": "28-24",
+          "weight": 60,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Ayrshire Lassie"
+        }
+      ]
+    },
+    {
+      "position": "W:W21,22,23,24,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,8,10,11,12,13",
+      "moves": [
+        {
+          "move": "22-18",
+          "weight": 70,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Wilderness 1"
+        },
+        {
+          "move": "23-18",
+          "weight": 70,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Wilderness 2"
+        }
+      ]
+    },
+    {
+      "position": "W:W21,22,23,24,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,8,10,11,12,14",
+      "moves": [
+        {
+          "move": "22-18",
+          "weight": 55,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Switcher main line"
+        },
+        {
+          "move": "24-20",
+          "weight": 70,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Ayrshire Lassie"
+        },
+        {
+          "move": "22-17",
+          "weight": 70,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Pioneer"
+        },
+        {
+          "move": "23-19",
+          "weight": 70,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Whilter"
+        }
+      ]
+    },
+    {
+      "position": "W:W21,22,23,24,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,8,9,10,11,16",
+      "moves": [
+        {
+          "move": "24-20",
+          "weight": 55,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Double Corner main line"
+        }
+      ]
+    },
+    {
+      "position": "W:W21,22,23,24,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,8,9,10,12,15",
+      "moves": [
+        {
+          "move": "22-18",
+          "weight": 100,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Single Corner"
+        },
+        {
+          "move": "23-19",
+          "weight": 90,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Old Faithful"
+        },
+        {
+          "move": "23-18",
+          "weight": 85,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "The Cross"
+        },
+        {
+          "move": "21-17",
+          "weight": 70,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Black Doctor"
+        },
+        {
+          "move": "22-17",
+          "weight": 40,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Dundee"
+        },
+        {
+          "move": "24-19",
+          "weight": 70,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Virginia"
+        },
+        {
+          "move": "24-20",
+          "weight": 70,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Laird and Lady"
+        }
+      ]
+    },
+    {
+      "position": "W:W21,22,23,24,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,8,9,10,12,16",
+      "moves": [
+        {
+          "move": "24-19",
+          "weight": 70,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Bristol"
+        },
+        {
+          "move": "22-18",
+          "weight": 50,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Bristol: 22-18 line"
+        }
+      ]
+    },
+    {
+      "position": "W:W21,22,23,24,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,8,9,11,12,14",
+      "moves": [
+        {
+          "move": "22-18",
+          "weight": 70,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Edinburgh main line"
+        },
+        {
+          "move": "24-19",
+          "weight": 70,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Edinburgh: 24-19 line"
+        }
+      ]
+    },
+    {
+      "position": "W:W21,22,23,24,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,8,9,11,12,15",
+      "moves": [
+        {
+          "move": "22-18",
+          "weight": 55,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Old 22 main line"
+        },
+        {
+          "move": "21-17",
+          "weight": 70,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Old 22: 21-17 line"
+        }
+      ]
+    },
+    {
+      "position": "W:W21,22,23,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,8,9,10,12,24",
+      "moves": [
+        {
+          "move": "27x20",
+          "weight": 50,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Virginia: 27-20 line"
+        },
+        {
+          "move": "28x19",
+          "weight": 50,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Virginia: 28-19 line"
+        }
+      ]
+    },
+    {
+      "position": "W:W21,23,24,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,8,9,10,12,22",
+      "moves": [
+        {
+          "move": "25x18",
+          "weight": 100,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Single Corner"
+        },
+        {
+          "move": "26x17",
+          "weight": 60,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "source": "Single Corner (26-17 line)"
+        }
+      ]
+    }
+  ]
 }

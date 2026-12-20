@@ -78,6 +78,17 @@ evaluation noise, and sampling among near-best root moves); level 9 disables all
 ratings**. Explicit fields (`maxDepth`, `timeLimit`, `nodeLimit`, `randomness` 0–1) override a preset; `level: 'custom'` additionally
 accepts `evalNoise`, `candidates`, `margin`, `temperature`. Weak play never throws away a forced win.
 
+### Rating
+
+`src/rating/` is a small, dependency-free Elo-style tracker for a *human player's* rating across
+games against Lexicon — it does not rate Lexicon itself. `PlayerRatingTracker#recordGame()` updates
+a rating after each finished game using the standard expected-score formula and a provisional/
+established K-factor; `toJSON()`/`fromJSON()` round-trip it for whatever storage fits your adapter
+(the web client uses `localStorage`). Since StrengthLevel presets aren't measured Elo ratings (see
+above), `src/rating/strength-anchors.js` gives each level a rough placeholder opponent rating to
+update against — documented there as an estimate to recalibrate once you have real game data, not a
+certified number.
+
 ## Protocols
 
 Text (`bin/lexicon.js`): `uci`, `isready`, `ucinewgame`, `position startpos|fen <FEN> [moves ...]`,
@@ -94,7 +105,9 @@ Other types: `ping`, `setPosition`, `legalMoves`, `makeMove`, `undoMove`, `newGa
 ## Browser, userscripts, extensions
 
 - `src/adapters/browser/`: `worker.js` (Web Worker entry) and `BrowserEngine`, the same API as `LexiconEngine` but every call is a Promise.
-  `createEngine()` from `api.js` wires them up; see `examples/browser.html` (serve over HTTP).
+  `createEngine()` from `api.js` wires them up; see `examples/browser.html` (serve over HTTP) for a minimal demo, or `web/`
+  for a full playable board (click-to-move, strength slider, opening book, Undo, a persisted player rating) — see `web/README.md`
+  for running it locally or deploying it to Vercel.
 - `src/adapters/userscript/adapter.js`: site-agnostic `matrixToFen()`, `moveToCells()` and `UserscriptBridge`. You write the
   page-reading function; the engine never touches the DOM. Template: `examples/userscript.js`.
 - `src/adapters/extension/adapter.js`: `registerEngineHost()` / `ExtensionClient` over `runtime.sendMessage`.
@@ -116,6 +129,7 @@ src/rules       ruleset schema + variant profiles          src/search      PVS/a
 src/evaluation  modular features + breakdown               src/strength    presets, candidate selection
 src/knowledge   opening book, tablebase interface          src/analysis    diagnostics, explanations
 src/protocol    text + JSON protocols                       src/adapters    node, browser, userscript, extension
+src/rating      Elo-style player rating (storage-agnostic)  web/            playable board + rating, deployable to Vercel
 ```
 
 Board: a mailbox `Int8Array` of size² cells with precomputed neighbour tables, generic for any size ≤ 10 (a packed 32-square
@@ -135,10 +149,18 @@ Done and tested: everything above. Measured on the dev machine (single thread, N
 
 Not done / caveats:
 - **Strength is unmeasured.** Evaluation weights are hand-picked, not tuned; no Elo claims are made. Level ordering was only sanity-checked.
+  The per-level ratings in `src/rating/strength-anchors.js` are explicitly documented as placeholder estimates for the same reason.
 - **Only American rules are verified** (perft matches published numbers; International perft depth 1–5 also matches). Russian, Brazilian and
   Pool profiles are best-effort: check first mover, draw rules and promotion-mid-capture against an official rulebook (`verified: false`). Russian/Brazilian perft values in the tests are engine-reported regression values, not independently verified.
 - Russian/Brazilian use numeric squares, not `a1`–`h8`.
-- **No opening data and no endgame data are shipped.** The book/tablebase code paths are tested with synthetic data only; no endgame database generator exists yet.
+- **Opening book: American only so far.** `books/american.json` has ~30 named lines from published opening theory (Ketchum's Handy
+  Manual, Pask's Checkers for the Novice / Logical Checkers, the albionalumni.org ballot catalog — see
+  `scripts/populate-opening-book.mjs` for the move lists and sources); it's a seed, not a solved-game database, and still tiny next
+  to a real tournament book. International/Russian/Brazilian/Pool books are still empty. **No endgame tablebase data is shipped**
+  (the tablebase code path is tested with synthetic data only; no generator exists yet).
 - Single-threaded only (`search.threads` must be 1). Late Move Reductions are implemented but unvalidated and off by default.
-- The browser worker, the extension adapter against a real browser, and `npm run build` have not been exercised in a real browser/with esbuild here; the adapters are covered by Node tests with fakes.
-- Not implemented: incremental evaluation, king-vs-king theory, book/eval auto-tuning, a GUI.
+- The browser worker and the `web/` client have been run against real engine logic through Node's test runner (the worker's own
+  message-passing isn't unit-tested, since Node has no module-Worker-compatible environment here) but not against a real browser in
+  this environment; the extension adapter and `npm run build` likewise haven't been exercised against a real browser/esbuild here —
+  all three are covered by Node tests with fakes where a browser API is involved.
+- Not implemented: incremental evaluation, king-vs-king theory, book/eval auto-tuning, multiplayer (human vs human) play.
