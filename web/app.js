@@ -27,6 +27,11 @@ let busy = false;
 let plies = 0;                  // human + engine moves played this game, for Undo's guard
 let gameOver = false;
 let currentFen = null;
+let watching = false, paused = false, runId = 0, lastMove = null, drag = null, suppressClick = false;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const cap = (w) => w[0].toUpperCase() + w.slice(1);
+const watchBox = el('watchBox'), strengthField = el('strengthField'), pauseBtn = el('pauseBtn'), speedSelect = el('speedSelect');
+const blackLvl = el('blackLvl'), whiteLvl = el('whiteLvl'), blackName = el('blackName'), whiteName = el('whiteName');
 
 // ── rating (localStorage) ──
 
@@ -94,15 +99,21 @@ function buildBoard() {
   }
 }
 
-function render() {
-  if (!currentFen) return;
-  const pieces = parseFen(currentFen);
+function marks() {
   const destSet = new Set(selectedFrom != null ? legalMoves.filter((m) => m.from === selectedFrom).map((m) => m.to) : []);
-  const originSet = new Set(!gameOver && !busy ? legalMoves.map((m) => m.from) : []);
+  const originSet = new Set(!gameOver && !busy && !watching ? legalMoves.map((m) => m.from) : []);
   for (const [num, sqEl] of cells) {
     sqEl.classList.toggle('playable', originSet.has(num));
     sqEl.classList.toggle('selected', num === selectedFrom);
     sqEl.classList.toggle('dest', destSet.has(num));
+    sqEl.classList.toggle('last', !!lastMove && (num === lastMove.from || num === lastMove.to));
+  }
+}
+
+function render() {
+  if (!currentFen) return;
+  const pieces = parseFen(currentFen);
+  for (const [num, sqEl] of cells) {
     const existing = sqEl.querySelector('.piece');
     if (existing) existing.remove();
     const p = pieces.get(num);
@@ -113,6 +124,43 @@ function render() {
       sqEl.appendChild(piece);
     }
   }
+  marks();
+}
+
+// ── animation: slide along the jump path, fade captured pieces, pop new kings ──
+
+function hopMs() { return watching ? Math.min(300, Math.max(90, Number(speedSelect.value) * 0.35)) : 230; }
+
+async function animateMove(move, dragged = false) {
+  const path = move.notation.split(/[-x]/).map(Number);
+  const piece = cells.get(path[0])?.querySelector('.piece');
+  if (!piece) return;
+  const caps = move.captures.map((n) => cells.get(n)?.querySelector('.piece'));
+  const fade = (c, ms) => c && c.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(.4)' }], { duration: ms, fill: 'forwards' });
+  const origin = cells.get(path[0]).getBoundingClientRect();
+  const shift = (n) => { const r = cells.get(n).getBoundingClientRect(); return `translate(${r.left - origin.left}px,${r.top - origin.top}px)`; };
+  piece.classList.add('flying');
+  if (dragged) {
+    piece.animate([{ transform: piece.style.transform || 'none' }, { transform: shift(move.to) }], { duration: 120, fill: 'forwards' });
+    caps.forEach((c) => fade(c, 180));
+    await sleep(220);
+    return;
+  }
+  const ms = hopMs();
+  let prev = 'translate(0px,0px)';
+  for (let i = 1; i < path.length; i++) {
+    const next = shift(path[i]);
+    await piece.animate([{ transform: prev }, { transform: next }], { duration: ms, easing: 'ease-in-out', fill: 'forwards' }).finished;
+    prev = next;
+    fade(caps[i - 1], ms * 0.8);
+  }
+  await sleep(60);
+}
+
+function pop(move) {
+  if (!move.promotes) return;
+  const piece = cells.get(move.to)?.querySelector('.piece');
+  if (piece) piece.classList.add('crowned');
 }
 
 // ── status / log / toast ──
@@ -181,22 +229,32 @@ async function setupEngine(variant) {
 }
 
 async function newGame() {
+  const id = ++runId;
+  watching = sideSelect.value === 'watch'; paused = false; lastMove = null;
+  watchBox.hidden = !watching; strengthField.hidden = watching; pauseBtn.textContent = 'Pause';
   busy = true; gameOver = false; selectedFrom = null; plies = 0;
   moveLogEl.innerHTML = ''; moveCountEl.textContent = '—'; explainEl.hidden = true;
   undoBtn.disabled = true;
   setStatus('Setting up…');
   await setupEngine(variantSelect.value);
-  humanSide = sideSelect.value === 'random' ? (Math.random() < 0.5 ? 'black' : 'white') : sideSelect.value;
+  if (id !== runId) return;
+  humanSide = sideSelect.value === 'random' || watching ? (Math.random() < 0.5 ? 'black' : 'white') : sideSelect.value;
   const state = await engine.setPosition('startpos');
   currentFen = state.fen;
   legalMoves = await engine.getLegalMoves();
   busy = false;
+  if (watching) {
+    refreshWatchLabels(); render(); setStatus('Lexicon vs Lexicon');
+    watchLoop(id).catch((err) => setStatus(`Error: ${err.message}`));
+    return;
+  }
   setStatus(`You are ${humanSide === 'black' ? 'Black' : 'White'}.`);
   render();
   if (state.sideToMove !== humanSide) await engineTurn();
 }
 
 async function engineTurn() {
+  const id = runId;
   busy = true; render();
   setStatus('Lexicon is thinking…');
   const explain = explainCheck.checked;
@@ -204,6 +262,7 @@ async function engineTurn() {
     explain,
     onInfo: (i) => setStatus(`Lexicon is thinking… depth ${i.depth}, score ${i.score}`),
   });
+  if (id !== runId) return;
   if (!r.bestMove) { busy = false; return; } // defensive; status.over is checked after every move
   const side = humanSide === 'black' ? 'white' : 'black';
   appendLog(r.bestMove, side);
@@ -213,28 +272,75 @@ async function engineTurn() {
   } else {
     explainEl.hidden = true;
   }
+  const mv = legalMoves.find((m) => m.notation === r.bestMove);
+  if (mv) await animateMove(mv);
+  if (id !== runId) return;
   const res = await engine.makeMove(r.bestMove);
-  currentFen = res.fen;
+  currentFen = res.fen; lastMove = mv || null;
   legalMoves = await engine.getLegalMoves();
   busy = false;
   undoBtn.disabled = plies < 2;
-  render();
+  render(); if (mv) pop(mv);
   if (res.status.over) { await finishGame(res.status); return; }
   setStatus('Your move.');
 }
 
-async function playHumanMove(move) {
-  busy = true;
+async function playHumanMove(move, dragged = false) {
+  const id = runId;
+  busy = true; selectedFrom = null; marks();
+  await animateMove(move, dragged);
+  if (id !== runId) return;
   const res = await engine.makeMove(move.notation);
-  currentFen = res.fen;
+  currentFen = res.fen; lastMove = move;
   appendLog(move.notation, humanSide);
   legalMoves = await engine.getLegalMoves();
-  selectedFrom = null;
   busy = false;
-  render();
+  render(); pop(move);
   undoBtn.disabled = plies < 2;
   if (res.status.over) { await finishGame(res.status); return; }
   await engineTurn();
+}
+
+// ── Lexicon vs Lexicon ──
+
+function refreshWatchLabels() {
+  blackName.textContent = `${STRENGTH_PRESETS[Number(blackLvl.value)].name} (${blackLvl.value}/9)`;
+  whiteName.textContent = `${STRENGTH_PRESETS[Number(whiteLvl.value)].name} (${whiteLvl.value}/9)`;
+}
+blackLvl.addEventListener('input', refreshWatchLabels);
+whiteLvl.addEventListener('input', refreshWatchLabels);
+pauseBtn.addEventListener('click', () => {
+  paused = !paused;
+  pauseBtn.textContent = paused ? 'Resume' : 'Pause';
+  if (!gameOver) setStatus(paused ? 'Paused.' : 'Lexicon vs Lexicon');
+});
+
+async function watchLoop(id) {
+  while (id === runId && !gameOver) {
+    if (paused) { await sleep(150); continue; }
+    const side = currentFen.trim()[0] === 'B' ? 'black' : 'white';
+    await engine.setOption('StrengthLevel', Number((side === 'black' ? blackLvl : whiteLvl).value));
+    const r = await engine.analyze({});
+    if (id !== runId) return;
+    const mv = legalMoves.find((m) => m.notation === r.bestMove);
+    if (!r.bestMove || !mv) break;
+    setStatus(`${cap(side)} plays ${r.bestMove}`);
+    await animateMove(mv);
+    if (id !== runId) return;
+    const res = await engine.makeMove(r.bestMove);
+    if (id !== runId) return;
+    currentFen = res.fen; lastMove = mv;
+    appendLog(r.bestMove, side);
+    legalMoves = await engine.getLegalMoves();
+    render(); pop(mv);
+    if (res.status.over) {
+      gameOver = true; marks();
+      setStatus(`Game over — ${res.status.reason}. ${res.status.winner === 'draw' ? 'Draw.' : `${cap(res.status.winner)} wins.`}`);
+      return;
+    }
+    if (plies >= 300) { gameOver = true; marks(); setStatus('Draw — move limit reached.'); return; }
+    await sleep(Number(speedSelect.value));
+  }
 }
 
 async function finishGame(status) {
@@ -252,19 +358,59 @@ async function finishGame(status) {
 // ── input ──
 
 boardEl.addEventListener('click', async (e) => {
-  if (busy || gameOver || !engine) return;
+  if (suppressClick) { suppressClick = false; return; }
+  if (busy || gameOver || watching || !engine) return;
   const sqEl = e.target.closest('.sq.dark');
   if (!sqEl) return;
   const num = Number(sqEl.dataset.num);
   if (selectedFrom == null) {
-    if (legalMoves.some((m) => m.from === num)) { selectedFrom = num; render(); }
+    if (legalMoves.some((m) => m.from === num)) { selectedFrom = num; marks(); }
     return;
   }
-  if (num === selectedFrom) { selectedFrom = null; render(); return; }
+  if (num === selectedFrom) { selectedFrom = null; marks(); return; }
   const dest = legalMoves.find((m) => m.from === selectedFrom && m.to === num);
   if (dest) { await playHumanMove(dest); return; }
-  if (legalMoves.some((m) => m.from === num)) { selectedFrom = num; render(); return; }
-  selectedFrom = null; render();
+  if (legalMoves.some((m) => m.from === num)) { selectedFrom = num; marks(); return; }
+  selectedFrom = null; marks();
+});
+
+// drag & drop (mouse + touch). A tap without movement falls through to the click handler above.
+boardEl.addEventListener('pointerdown', (e) => {
+  if (busy || gameOver || watching || !engine || e.button > 0) return;
+  const el = e.target.closest('.piece');
+  if (!el) return;
+  const num = Number(el.parentElement.dataset.num);
+  if (!legalMoves.some((m) => m.from === num)) return;
+  drag = { el, num, x: e.clientX, y: e.clientY, moved: false, prevSel: selectedFrom };
+  selectedFrom = num; marks();
+  el.setPointerCapture(e.pointerId);
+});
+boardEl.addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (!drag.moved && Math.hypot(dx, dy) < 6) return;
+  drag.moved = true;
+  drag.el.classList.add('dragging');
+  drag.el.style.transform = `translate(${dx}px,${dy}px) scale(1.12)`;
+});
+boardEl.addEventListener('pointerup', async (e) => {
+  if (!drag) return;
+  const d = drag; drag = null;
+  if (!d.moved) { selectedFrom = d.prevSel; marks(); return; }
+  suppressClick = true; setTimeout(() => { suppressClick = false; }, 80);
+  d.el.style.pointerEvents = 'none';
+  const sq = document.elementFromPoint(e.clientX, e.clientY)?.closest('.sq.dark');
+  const to = sq ? Number(sq.dataset.num) : null;
+  const mv = legalMoves.find((m) => m.from === d.num && m.to === to);
+  if (mv) { await playHumanMove(mv, true); return; }
+  d.el.style.pointerEvents = '';
+  d.el.classList.remove('dragging');
+  d.el.animate([{ transform: d.el.style.transform }, { transform: 'none' }], { duration: 160, easing: 'ease-out' });
+  d.el.style.transform = '';
+});
+boardEl.addEventListener('pointercancel', () => {
+  if (!drag) return;
+  drag.el.classList.remove('dragging'); drag.el.style.transform = ''; selectedFrom = drag.prevSel; drag = null; marks();
 });
 
 newGameBtn.addEventListener('click', () => { newGame().catch((err) => setStatus(`Error: ${err.message}`)); });
@@ -281,7 +427,7 @@ undoBtn.addEventListener('click', async () => {
   selectedFrom = null; gameOver = false;
   plies = Math.max(0, plies - 2);
   moveCountEl.textContent = `${plies} ply${plies === 1 ? '' : 's'} played`;
-  popLog(); popLog();
+  popLog(); popLog(); lastMove = null;
   busy = false;
   undoBtn.disabled = plies < 2;
   setStatus('Your move.');

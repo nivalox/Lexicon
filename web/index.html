@@ -49,13 +49,24 @@
           <option value="black">Black (moves first in American rules)</option>
           <option value="white">White</option>
           <option value="random" selected>Random</option>
+          <option value="watch">Watch Lexicon vs Lexicon</option>
         </select>
       </div>
 
-      <div class="field">
+      <div class="field" id="strengthField">
         <label for="strengthSlider">Lexicon's strength — <span id="strengthName">Advanced</span> (<span id="strengthLevel">5</span>/9)</label>
         <input type="range" id="strengthSlider" min="1" max="9" step="1" value="5">
         <div class="strength-hint" id="strengthHint">~1500 (an estimate — see note below)</div>
+      </div>
+
+      <div class="field" id="watchBox" hidden>
+        <label for="blackLvl">Black — <span id="blackName"></span></label>
+        <input type="range" id="blackLvl" min="1" max="9" step="1" value="5">
+        <label for="whiteLvl">White — <span id="whiteName"></span></label>
+        <input type="range" id="whiteLvl" min="1" max="9" step="1" value="5">
+        <label for="speedSelect">Speed</label>
+        <select id="speedSelect"><option value="150">Fast</option><option value="600" selected>Normal</option><option value="1400">Slow</option></select>
+        <button id="pauseBtn" class="ghost" type="button">Pause</button>
       </div>
 
       <button id="newGameBtn" class="primary">New game</button>

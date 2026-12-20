@@ -130,3 +130,12 @@ details.log summary, details.about summary { cursor: pointer; color: var(--muted
   border-radius: 10px; padding: .7rem 1rem; box-shadow: 0 6px 20px rgba(0,0,0,.3);
   font-size: .9rem; max-width: 90vw; text-align: center;
 }
+
+/* move highlight, drag & animation */
+.sq.dark.last::before { content: ''; position: absolute; inset: 0; background: rgba(255, 214, 102, .22); }
+.piece.flying, .piece.dragging { position: relative; z-index: 30; }
+.piece.dragging { cursor: grabbing; box-shadow: 0 8px 16px rgba(0, 0, 0, .5); transition: none; }
+.sq.dark.playable .piece { touch-action: none; user-select: none; -webkit-user-select: none; }
+.piece.crowned { animation: crown .45s ease-out; }
+@keyframes crown { 0% { transform: scale(.6); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+#pauseBtn { align-self: flex-start; }
